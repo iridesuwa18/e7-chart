@@ -29575,7 +29575,8 @@
           "setType": "2",
           "setCount": 1,
           "heroIds": [
-            1787901124465
+            1787901124465,
+            1795222642178
           ]
         },
         {
@@ -29592,7 +29593,9 @@
           "artifactType": "Speed artifacts",
           "setType": "4",
           "setCount": 1,
-          "heroIds": []
+          "heroIds": [
+            1795222642178
+          ]
         },
         {
           "id": 1792761955593,
@@ -29690,5 +29693,5 @@
     }
   },
   "schemaVersion": 2,
-  "savedAt": "2026-12-02T12:30:10.217Z"
+  "savedAt": "2026-12-05T02:09:30.244Z"
 }
