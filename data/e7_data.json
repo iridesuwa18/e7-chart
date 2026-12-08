@@ -28954,9 +28954,7 @@
           "artifactType": "No shield artifacts",
           "setType": "4",
           "setCount": 1,
-          "heroIds": [
-            1789809967636
-          ]
+          "heroIds": []
         },
         {
           "id": 1792761263176,
@@ -28982,7 +28980,9 @@
           "artifactType": "Speed artifacts",
           "setType": "4",
           "setCount": 1,
-          "heroIds": []
+          "heroIds": [
+            1789809967636
+          ]
         },
         {
           "id": 1792761243505,
@@ -29694,5 +29694,5 @@
     }
   },
   "schemaVersion": 2,
-  "savedAt": "2026-12-07T23:45:03.623Z"
+  "savedAt": "2026-12-08T07:21:51.839Z"
 }
