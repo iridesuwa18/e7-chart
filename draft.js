@@ -2892,7 +2892,7 @@ function DraftApp() {
     try {
       const res = await fetch("https://e7-chart.vercel.app/api/save", {
         method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({ heroes: window.chartHeroes||[], draftData, password:pw }),
+        body: JSON.stringify({ heroes: window.chartHeroes||[], draftData, taxonomy: window.chartTaxonomy, heroGear: window.chartHeroGear, password:pw }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error||"Save failed");

@@ -4961,7 +4961,7 @@ function renderRoster() {
         <button class="icon-btn btn-view" title="Hero Details">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
-        <button class="icon-btn btn-equip" title="Equipment planner — jump to this hero's gear sets">E</button>
+        <button class="icon-btn btn-equip" title="Equipment — see this hero's gear sets">E</button>
         <button class="icon-btn btn-quickdraft-add${qdHeroInDraft(h.id) ? " active" : ""}" title="${qdHeroInDraft(h.id) ? "Remove from Quick Draft" : "Add to Quick Draft"}">
           ${qdHeroInDraft(h.id)
             ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
@@ -4972,8 +4972,7 @@ function renderRoster() {
     card.querySelector(".btn-view").addEventListener("click", e => { e.stopPropagation(); openHeroDetails(h); });
     card.querySelector(".btn-equip").addEventListener("click", e => {
       e.stopPropagation();
-      if (typeof hgEquipAction === "function") hgEquipAction(h);          // hero-gear.js: jump to the planner
-      else if (typeof openHeroEquipment === "function") openHeroEquipment(h);
+      if (typeof openHeroEquipment === "function") openHeroEquipment(h);  // hero-gear.js: quick popup (has a "Go to Equip" button)
     });
     card.querySelector(".btn-quickdraft-add").addEventListener("click", e => {
       e.stopPropagation();
@@ -7865,9 +7864,10 @@ function openAdminGate(action) {
 
   // Reuse the password already verified earlier this session, if we have
   // one cached — skips the prompt entirely instead of asking again.
+  // EXCEPTION: "save" never uses the cache — every save to GitHub must be
+  // confirmed with the admin password, so it always falls through to the prompt.
   const cachedPw = getCachedAdminPassword();
   if (cachedPw) {
-    if (action === "save") { saveToServer(cachedPw); return; }
     if (action === "load") { loadFromServer(cachedPw); return; }
     if (action === "add-hero") { editSessionUnlocked = true; openAddModal(); return; }
     if (action === "taxonomy") { editSessionUnlocked = true; openTaxonomyManager(); return; }
@@ -8517,6 +8517,12 @@ Object.defineProperty(window, "chartDraftData", {
 // Let the (future) Reaction/Engagement/Factor editor UI (Section 5) and
 // Quick Draft's Factor checklist (Section 8) read/write the live
 // taxonomy library the same way chartHeroes/chartDraftData work above.
+// Read-only view of the Equipment Planner data so the Draft panel's save can
+// send it too (api/save.js overwrites the whole file with what it receives).
+Object.defineProperty(window, "chartHeroGear", {
+  get: () => heroGear,
+});
+
 Object.defineProperty(window, "chartTaxonomy", {
   get: () => taxonomy,
   set: (val) => {

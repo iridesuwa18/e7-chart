@@ -1162,8 +1162,8 @@ function openHeroEquipment(h) {
         : `${block("4 set", four)}${block("2 set" + (twos.length > 1 ? "s" : ""), twos)}
            <div class="hg-pick-note hg-equip-total">${used}/${HG_PIECE_LIMIT} pieces${used < HG_PIECE_LIMIT ? ` — ${HG_PIECE_LIMIT - used} open` : " — fully equipped"}</div>`}
       ${known ? (document.getElementById("hero-gear-drawer")
-        ? `<button type="button" class="btn btn-ghost hg-picker-done" data-equip-jump>🛡 Open in Equipment Planner</button>`
-        : `<a class="btn btn-ghost hg-picker-done hg-equip-link" href="index.html?equip=${encodeURIComponent(h.id)}">🖥 Open in Equipment Planner (full site)</a>`) : ""}
+        ? `<button type="button" class="btn btn-ghost hg-picker-done" data-equip-jump>🛡 Go to Equip</button>`
+        : `<a class="btn btn-ghost hg-picker-done hg-equip-link" href="index.html?equip=${encodeURIComponent(h.id)}">🖥 Go to Equip (full site)</a>`) : ""}
       <button type="button" class="btn btn-gold hg-picker-done" data-equip-close>DONE</button>
     </div>`;
   hgEquipEl.querySelector("[data-equip-jump]")?.addEventListener("click", () => hgJumpToHero(h));
